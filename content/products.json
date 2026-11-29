@@ -1,6 +1,83 @@
 {
   "products": [
     {
+      "diasPreventa": 15,
+      "oldPrice": 99,
+      "price": 69,
+      "preventa": false,
+      "name": "conjunto de bikini de mujer de verano  con tela de jacquard  a cuadros",
+      "featured": false,
+      "sizes": [
+        "M"
+      ],
+      "images": [
+        {
+          "image": "/images/bikin-cadros-rosa.jpeg"
+        }
+      ],
+      "soldOut": false,
+      "image": "/images/cuadros-rosa.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
+      "oldPrice": 89,
+      "price": 79,
+      "preventa": false,
+      "name": "conjunto de bikini de mujer con bordado y ganchillo",
+      "featured": false,
+      "sizes": [
+        "M"
+      ],
+      "images": [
+        {
+          "image": "/images/cleste-con-brfa.jpeg"
+        }
+      ],
+      "soldOut": false,
+      "image": "/images/bikini-celese-conbordado.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
+      "oldPrice": 99,
+      "price": 79,
+      "preventa": false,
+      "name": "bikini sexy unicolor con tirantes y vestido",
+      "featured": false,
+      "soldOut": false,
+      "image": "/images/bestido-celeste.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
+      "oldPrice": 87,
+      "price": 79,
+      "preventa": false,
+      "name": "conjunto bikini sexy para mujer de verano para fiesta en la playa",
+      "featured": false,
+      "sizes": [
+        "M"
+      ],
+      "soldOut": false,
+      "image": "/images/bikini-arro-con-rosa.jpg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 9,
+      "oldPrice": 99,
+      "price": 79,
+      "preventa": false,
+      "name": "swim SXY  conjunto de 3 piezas de taje de baño vintage color borgoña",
+      "featured": false,
+      "sizes": [
+        "M"
+      ],
+      "soldOut": false,
+      "image": "/images/bikini-rojo.jpeg",
+      "category": "Bikini"
+    },
+    {
       "oldPrice": 99,
       "price": 89,
       "name": "Vestido mini ajustado con escote de corazon",
