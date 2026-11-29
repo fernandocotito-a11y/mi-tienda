@@ -3,6 +3,25 @@
     {
       "diasPreventa": 15,
       "oldPrice": 89,
+      "price": 79,
+      "preventa": false,
+      "name": "bikini textura de lentejuelas  color leopardo",
+      "featured": false,
+      "sizes": [
+        "M"
+      ],
+      "images": [
+        {
+          "image": "/images/lentejelas.jpeg"
+        }
+      ],
+      "soldOut": false,
+      "image": "/images/lentejuelas-.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
+      "oldPrice": 89,
       "price": 69,
       "preventa": false,
       "name": "conjunto de traje de año para mujer, bolso con pliegues de moda ",
