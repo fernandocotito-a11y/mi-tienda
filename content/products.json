@@ -2,6 +2,20 @@
   "products": [
     {
       "diasPreventa": 15,
+      "oldPrice": 89,
+      "price": 69,
+      "preventa": false,
+      "name": "conjunto de traje de año para mujer, bolso con pliegues de moda ",
+      "featured": false,
+      "sizes": [
+        "M"
+      ],
+      "soldOut": false,
+      "image": "/images/ikini-ccon-pliegess.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
       "oldPrice": 99,
       "price": 69,
       "preventa": false,
@@ -78,8 +92,10 @@
       "category": "Bikini"
     },
     {
+      "diasPreventa": 15,
       "oldPrice": 99,
       "price": 89,
+      "preventa": false,
       "name": "Vestido mini ajustado con escote de corazon",
       "featured": false,
       "sizes": [
@@ -91,8 +107,10 @@
       "category": "Vestidos"
     },
     {
+      "diasPreventa": 10,
       "oldPrice": 119,
       "price": 89,
+      "preventa": false,
       "name": "Conjunto de 3 piezas para mujer, nuevo estilo de verano",
       "featured": false,
       "sizes": [
@@ -106,6 +124,7 @@
     {
       "oldPrice": 119,
       "price": 99,
+      "preventa": false,
       "name": "Nuevo conjunto de traje de baño de mujer de 3 piezas con estilo de rayas de punto texturado",
       "featured": false,
       "sizes": [
@@ -119,6 +138,7 @@
     {
       "oldPrice": 129,
       "price": 99,
+      "preventa": false,
       "name": "3 piezas / set traje de baño bikini de mujer",
       "featured": false,
       "sizes": [
@@ -132,6 +152,7 @@
     {
       "oldPrice": 129,
       "price": 99,
+      "preventa": false,
       "name": "Nuevo conjunto de 2 piezas rosa",
       "featured": false,
       "sizes": [
@@ -145,6 +166,7 @@
     {
       "oldPrice": 139,
       "price": 89,
+      "preventa": false,
       "name": "Conjunto de traje de baño de una pieza Oasis para mujer",
       "featured": false,
       "sizes": [
@@ -156,8 +178,10 @@
       "category": "Bikini"
     },
     {
+      "diasPreventa": 10,
       "oldPrice": 89,
       "price": 49,
+      "preventa": false,
       "name": "Pantalón de playa",
       "featured": false,
       "sizes": [
@@ -171,6 +195,7 @@
     {
       "oldPrice": 134,
       "price": 99,
+      "preventa": false,
       "name": "Conjunto de 3 piezas",
       "featured": false,
       "sizes": [
@@ -182,8 +207,10 @@
       "category": "Bikini"
     },
     {
+      "diasPreventa": 10,
       "oldPrice": 99,
       "price": 79,
+      "preventa": false,
       "name": "Bikini color azul marino de tres piezas",
       "featured": false,
       "sizes": [
@@ -197,6 +224,7 @@
     {
       "oldPrice": 99,
       "price": 79,
+      "preventa": false,
       "name": "Conjunto de Traje de Baño Sexy para Mujer Swim Vcay de 3 Piezas con Top de Bikini Triangular",
       "featured": false,
       "sizes": [
@@ -209,7 +237,8 @@
     },
     {
       "oldPrice": 89,
-      "price": 59,
+      "price": 69,
+      "preventa": false,
       "name": "Conjunto de bikini de dos piezas rosado brillos",
       "featured": false,
       "sizes": [
@@ -223,6 +252,7 @@
     {
       "oldPrice": 89,
       "price": 69,
+      "preventa": false,
       "name": "Conjunto de bikini de mujer azul",
       "featured": false,
       "sizes": [
@@ -236,6 +266,7 @@
     {
       "oldPrice": 89,
       "price": 69,
+      "preventa": false,
       "name": "Conjunto de bikini de triángulo de unicolor para mujer",
       "featured": false,
       "sizes": [
@@ -249,6 +280,7 @@
     {
       "oldPrice": 99,
       "price": 69,
+      "preventa": false,
       "name": "Conjunto de Bikini de 2 Piezas con Textura de Lentejuelas y Halter, Traje de Baño Sexy Dorado",
       "featured": false,
       "sizes": [
@@ -262,6 +294,7 @@
     {
       "oldPrice": 80,
       "price": 69,
+      "preventa": false,
       "name": "Traje de Baño Bikini Sexy de 2 Piezas para Mujer",
       "featured": false,
       "sizes": [
@@ -275,6 +308,7 @@
     {
       "oldPrice": 49.9,
       "price": 39,
+      "preventa": false,
       "name": "Cubierta de Hombro Descubierto Blanca",
       "featured": false,
       "sizes": [
@@ -286,8 +320,9 @@
       "category": "Salida de playa"
     },
     {
-      "oldPrice": 15.9,
-      "price": 9.9,
+      "oldPrice": 16.9,
+      "price": 10,
+      "preventa": false,
       "name": "Cinturón de cintas de cuentas sexy",
       "featured": false,
       "sizes": [
@@ -300,7 +335,8 @@
     },
     {
       "oldPrice": 89,
-      "price": 59,
+      "price": 79,
+      "preventa": false,
       "name": "Nuevo conjunto de bikini de 3 piezas",
       "featured": false,
       "sizes": [
@@ -312,8 +348,9 @@
       "category": "Bikini"
     },
     {
-      "oldPrice": 87,
-      "price": 69,
+      "oldPrice": 89,
+      "price": 79,
+      "preventa": true,
       "name": "Conjunto de bikini de tres piezas sexy de malla separada",
       "featured": false,
       "sizes": [
@@ -327,6 +364,7 @@
     {
       "oldPrice": 99,
       "price": 79,
+      "preventa": false,
       "name": "Conjunto de bikini de playa para mujer 2026",
       "featured": false,
       "sizes": [
@@ -340,6 +378,7 @@
     {
       "oldPrice": 99,
       "price": 69,
+      "preventa": false,
       "name": "Nuevo Bikini de Tela Especial",
       "featured": false,
       "sizes": [
@@ -353,6 +392,7 @@
     {
       "oldPrice": 118,
       "price": 99,
+      "preventa": false,
       "name": "Conjunto de bikini elegante",
       "featured": false,
       "sizes": [
@@ -365,7 +405,8 @@
     },
     {
       "oldPrice": 89,
-      "price": 59,
+      "price": 79,
+      "preventa": false,
       "name": "Conjunto de bikini con falda",
       "featured": false,
       "sizes": [
@@ -379,6 +420,7 @@
     {
       "oldPrice": 137,
       "price": 99,
+      "preventa": false,
       "name": "Conjunto de baño de 3 piezas",
       "featured": false,
       "sizes": [
@@ -390,8 +432,9 @@
       "category": "Bikini"
     },
     {
-      "oldPrice": 69,
-      "price": 59,
+      "oldPrice": 79,
+      "price": 69,
+      "preventa": false,
       "name": "Traje de baño beige fruncido de 1 pieza",
       "featured": false,
       "sizes": [
@@ -405,6 +448,7 @@
     {
       "oldPrice": 149.9,
       "price": 99,
+      "preventa": false,
       "name": "Traje de baño de verano para mujer",
       "featured": false,
       "sizes": [
@@ -418,6 +462,7 @@
     {
       "oldPrice": 139.9,
       "price": 99,
+      "preventa": false,
       "name": "Conjunto de bikini de 3 piezas",
       "featured": true,
       "sizes": [
@@ -431,6 +476,7 @@
     {
       "oldPrice": 149.9,
       "price": 79,
+      "preventa": false,
       "name": "Vestido Maxi de Sirena",
       "featured": true,
       "sizes": [
