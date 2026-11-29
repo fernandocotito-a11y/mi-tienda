@@ -2,6 +2,25 @@
   "products": [
     {
       "diasPreventa": 15,
+      "oldPrice": 98,
+      "price": 79,
+      "preventa": false,
+      "name": "conjunto de bkini azul y lineas blancas",
+      "featured": false,
+      "sizes": [
+        "L"
+      ],
+      "images": [
+        {
+          "image": "/images/azul.jpeg"
+        }
+      ],
+      "soldOut": false,
+      "image": "/images/bikni-azul.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
       "oldPrice": 89,
       "price": 79,
       "preventa": false,
