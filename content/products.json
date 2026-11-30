@@ -5,6 +5,34 @@
       "oldPrice": 89,
       "price": 79,
       "preventa": false,
+      "name": "bikini enterizo negro  estiliza la figura",
+      "featured": false,
+      "sizes": [
+        "M"
+      ],
+      "soldOut": false,
+      "image": "/images/bikini-negro.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
+      "oldPrice": 89,
+      "price": 79,
+      "preventa": false,
+      "name": "conjunto de bikini celeste  líneas amarillas e tendencia ",
+      "featured": false,
+      "sizes": [
+        "L"
+      ],
+      "soldOut": false,
+      "image": "/images/celeste-folsforecente.jpeg",
+      "category": "Bikini"
+    },
+    {
+      "diasPreventa": 15,
+      "oldPrice": 89,
+      "price": 79,
+      "preventa": false,
       "name": "bikini  de verano color rosa y pareo",
       "featured": false,
       "sizes": [
