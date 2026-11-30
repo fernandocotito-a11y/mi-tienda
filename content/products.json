@@ -372,9 +372,10 @@
       "category": "Bikini"
     },
     {
+      "diasPreventa": 10,
       "oldPrice": 89,
       "price": 69,
-      "preventa": false,
+      "preventa": true,
       "name": "Conjunto de bikini de dos piezas rosado brillos",
       "featured": false,
       "sizes": [
