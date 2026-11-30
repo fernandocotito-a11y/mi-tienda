@@ -80,6 +80,8 @@
   .badge { position: absolute; top: 14px; left: 14px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; color: #fff; background: var(--accent); }
   .discount-badge { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; background: #e74c3c; color: #fff; display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
   .badge-preventa { background: #f39c12; }
+  .badge-promo { background: #2e7d32; }
+  .badge-promo.badge-stack { top: 44px; }
   .sold-overlay { position: absolute; inset: 0; background: rgba(31,42,51,0.55); display: grid; place-items: center; }
   .sold-overlay span { background: #9aa3ab; color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 8px 18px; border-radius: 30px; }
   .quick-add { position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(31,42,51,0.9); color: #fff; border: none; padding: 12px; border-radius: 30px; font-weight: 600; font-size: 0.85rem; cursor: pointer; opacity: 0; transform: translateY(10px); transition: all .25s; }
@@ -437,6 +439,7 @@
     <div class="drawer-items" id="drawerItems"></div>
     <div class="drawer-foot">
       <div class="subtotal"><span>Total</span><strong id="subtotal"></strong></div>
+      <div id="cartPromoNote"></div>
       <button class="btn btn-primary" id="checkout">Finalizar pedido</button>
     </div>
   </aside>
@@ -469,7 +472,8 @@
     },
     products: [],
     testimonials: [],
-    faqs: []
+    faqs: [],
+    promotions: []
   };
 
   let CONTENT = null;
@@ -490,6 +494,69 @@
   function discount(p) {
     if (!p.oldPrice || !p.price || p.oldPrice <= p.price) return 0;
     return Math.round((1 - p.price / p.oldPrice) * 100);
+  }
+
+  function getActivePromos() {
+    return (CONTENT && Array.isArray(CONTENT.promotions) ? CONTENT.promotions : []).filter(p => p && p.active);
+  }
+  function promoAppliesToProduct(promo, product) {
+    if (!promo || !product) return false;
+    if (promo.scope === "all") return true;
+    if (promo.scope === "category") return Array.isArray(promo.categories) && promo.categories.includes(product.category);
+    if (promo.scope === "products") {
+      const names = Array.isArray(promo.products) ? promo.products.map(x => (typeof x === "string" ? x : x && x.name)).filter(Boolean) : [];
+      return names.includes(product.name);
+    }
+    return false;
+  }
+  function getProductPromo(product) {
+    if (!product || product.soldOut) return null;
+    return getActivePromos().find(pr => promoAppliesToProduct(pr, product)) || null;
+  }
+  function promoLabel(promo) {
+    if (!promo) return "";
+    if (promo.type === "3x2") return "3x2";
+    if (promo.type === "2x1") return "2x1";
+    return promo.name || "Oferta";
+  }
+  function promoDiscountForItems(items, promo) {
+    if (!promo || !Array.isArray(items) || !items.length) return 0;
+    const totalQty = items.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    const unit = Number(items[0].price) || 0;
+    if (promo.type === "3x2") return Math.floor(totalQty / 3) * unit;
+    if (promo.type === "2x1") return Math.floor(totalQty / 2) * unit;
+    return 0;
+  }
+  function cartPricing(sourceItems) {
+    const src = Array.isArray(sourceItems) ? sourceItems : (cart || []);
+    const lines = src.map(item => {
+      const product = CONTENT.products.find(p => p.name === item.name) || item;
+      const promo = getProductPromo(product);
+      return { ...item, promo, lineTotal: (Number(item.price) || 0) * (Number(item.qty) || 0), promoDiscount: 0 };
+    });
+    const groups = {};
+    lines.forEach((line, idx) => {
+      if (!line.promo) return;
+      const key = promoLabel(line.promo) + "||" + line.promo.name + "||" + line.name;
+      (groups[key] = groups[key] || { promo: line.promo, indexes: [] }).indexes.push(idx);
+    });
+    let promoDiscount = 0;
+    Object.values(groups).forEach(g => {
+      const groupItems = g.indexes.map(i => lines[i]);
+      const discountAmt = promoDiscountForItems(groupItems, g.promo);
+      promoDiscount += discountAmt;
+      // distribute discount proportionally by line total for display
+      let remaining = discountAmt;
+      g.indexes.forEach((i, j) => {
+        const line = lines[i];
+        const share = j === g.indexes.length - 1 ? remaining : Math.min(line.lineTotal, Math.round(discountAmt * (line.lineTotal / Math.max(1, groupItems.reduce((s,x)=>s+x.lineTotal,0)))));
+        line.promoDiscount = share;
+        remaining -= share;
+      });
+    });
+    const subtotal = lines.reduce((s, x) => s + x.lineTotal, 0);
+    const total = Math.max(0, subtotal - promoDiscount);
+    return { lines, subtotal, promoDiscount, total };
   }
 
   function productCode(p) {
@@ -642,11 +709,16 @@
     }
     if (!list.length) { grid.innerHTML = `<div class="empty-note">No hay productos que coincidan.</div>`; return; }
 
-    grid.innerHTML = list.map(p => `
+    grid.innerHTML = list.map(p => {
+      const promo = getProductPromo(p);
+      const mainBadge = !p.soldOut ? (p.preventa ? `<span class="badge badge-preventa">Preventa</span>` : (p.featured ? `<span class="badge">Nuevo</span>` : "")) : "";
+      const promoBadge = (!p.soldOut && promo) ? `<span class="badge badge-promo ${mainBadge ? "badge-stack" : ""}">${esc(promoLabel(promo))}</span>` : "";
+      return `
       <article class="card" onclick="openDetail('${q(p.name)}')">
         <div class="card-media">
           <img src="${p.image || ''}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f6efe6/1f2a33?text=${encodeURIComponent(p.name || 'Sin+imagen')}'">
-          ${!p.soldOut ? (p.preventa ? `<span class="badge badge-preventa">Preventa</span>` : (p.featured ? `<span class="badge">Nuevo</span>` : "")) : ""}
+          ${mainBadge}
+          ${promoBadge}
           ${discount(p) > 0 ? `<span class="discount-badge">-${discount(p)}%</span>` : ""}
           ${p.soldOut ? `<div class="sold-overlay"><span>Agotado</span></div>` : `<button class="quick-add" onclick="event.stopPropagation();addToCart('${q(p.name)}')">Agregar al pedido</button>`}
         </div>
@@ -658,7 +730,8 @@
             ${!p.soldOut ? `<button class="add-btn" onclick="event.stopPropagation();addToCart('${q(p.name)}')" aria-label="Agregar">+</button>` : ""}
           </div>
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
   }
 
   function renderTestimonials() {
@@ -721,22 +794,27 @@
     if (item.qty <= 0) cart = cart.filter(x => cartKey(x.name, x.size) !== key);
     updateCart();
   }
-  function cartTotal(items) { return (items || cart).reduce((s, x) => s + x.price * x.qty, 0); }
+  function cartTotal(items) {
+    return cartPricing(items).total;
+  }
 
   function updateCart() {
-    const total = cartTotal();
+    const pricing = cartPricing();
     const count = cart.reduce((s, x) => s + x.qty, 0);
     $("cartCount").textContent = count;
-    $("subtotal").textContent = money(total);
+    $("subtotal").textContent = money(pricing.total);
+    const promoNote = $("cartPromoNote");
+    if (promoNote) promoNote.innerHTML = pricing.promoDiscount > 0 ? `<div style="display:flex;justify-content:space-between;color:#2e7d32;font-size:0.88rem;margin-top:-8px;margin-bottom:10px;"><span>Descuento promo</span><strong>- ${money(pricing.promoDiscount)}</strong></div>` : "";
     if (!cart.length) {
       $("drawerItems").innerHTML = `<p style="color:var(--ink-soft); text-align:center; padding:30px 0;">Tu pedido está vacío.</p>`;
     } else {
-      $("drawerItems").innerHTML = cart.map(x => `
+      $("drawerItems").innerHTML = pricing.lines.map(x => `
         <div class="cart-item">
           <img src="${x.image || ''}" alt="${esc(x.name)}" onerror="this.onerror=null;this.src='https://placehold.co/140x180/f6efe6/1f2a33?text=${encodeURIComponent(x.name)}'">
           <div class="info">
             <h4>${esc(x.name)}${x.size ? ` <span style="font-size:0.78rem;color:var(--ink-soft);font-weight:500;">(Talla ${esc(x.size)})</span>` : ""}</h4>
-            <span class="price">${money(x.price)}</span>
+            <span class="price">${money(x.price)}${x.promo ? ` <span style="background:#e8f5e9;color:#2e7d32;font-size:0.68rem;padding:2px 8px;border-radius:999px;font-weight:700;margin-left:6px;">${esc(promoLabel(x.promo))}</span>` : ""}</span>
+            ${x.promoDiscount > 0 ? `<div style="font-size:0.75rem;color:#2e7d32;margin-top:2px;">Ahorro: -${money(x.promoDiscount)}</div>` : ""}
             <div class="qty">
               <button onclick="changeQty('${q(x.name)}', '${q(x.size || "")}', -1)">−</button>
               <span>${x.qty}</span>
@@ -756,6 +834,7 @@
     detailSelectedSize = null;
     const imgs = productImages(p);
     const mainImg = imgs[0] || '';
+    const promo = getProductPromo(p);
     $("detailBody").innerHTML = `
       <div class="detail-gallery">
         <img class="main-img" id="detailMainImg" src="${mainImg}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f6efe6/1f2a33?text=${encodeURIComponent(p.name || 'Sin+imagen')}'">
@@ -763,6 +842,7 @@
       </div>
       <div class="card-meta"><span class="detail-cat">${esc(p.category || "")}</span><span class="product-code">${productCode(p)}</span></div>
       <h2 class="detail-name">${esc(p.name)}</h2>
+      ${promo ? `<div style="display:inline-block;background:#e8f5e9;color:#2e7d32;font-size:0.78rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:10px;">Promo ${esc(promoLabel(promo))}${promo.name ? ` · ${esc(promo.name)}` : ""}</div>` : ""}
       ${p.description ? `<p class="detail-desc">${esc(p.description)}</p>` : ""}
       ${p.preventa ? `<div class="preventa-note">⏳ Preventa: este producto se envía en ${p.diasPreventa || 15} días.</div>` : ""}
       ${p.sizes && p.sizes.length ? `<div class="detail-sizes"><span class="label">Selecciona tu talla:</span><div id="detailSizeWrap">${p.sizes.map(s => `<span class="size-chip selectable" onclick="selectDetailSize(this, '${q(s)}')">${esc(s)}</span>`).join("")}</div><div id="sizeWarn" style="display:none;color:#c0392b;font-size:0.8rem;margin-top:6px;">Selecciona una talla para continuar</div></div>` : ""}
@@ -829,7 +909,9 @@
   function orderDirect(name, qty) {
     const p = CONTENT.products.find(x => x.name === name);
     if (!p) return;
-    const msg = encodeURIComponent(`Hola! Me interesa: ${p.name} x${qty} — Total: ${money(p.price * qty)}`);
+    const pricing = cartPricing([{ ...p, qty, size: "" }]);
+    const promoTxt = pricing.promoDiscount > 0 ? ` (Promo ${promoLabel(pricing.lines[0].promo)} - ahorro ${money(pricing.promoDiscount)})` : "";
+    const msg = encodeURIComponent(`Hola! Me interesa: ${p.name} x${qty} — Total: ${money(pricing.total)}${promoTxt}`);
     window.open(`https://wa.me/${CONTENT.settings.whatsapp}?text=${msg}`, "_blank");
   }
 
@@ -1417,8 +1499,8 @@
     const proofInput = $("paymentProof");
     const proofFile = proofInput && proofInput.files && proofInput.files[0];
     const modalidad = mode === "cod" ? "Pago Contra Entrega (Lima y Callao)" : "Pago adelantado / Envío a Provincia (Yape / Plin)";
-    const itemLines = items.map(x => `• ${productCode(x)} · ${x.name}${x.size ? ` (Talla: ${x.size})` : ""}${x.preventa ? " (Preventa)" : ""} (x${x.qty}) — ${money(x.price * x.qty)}`).join("\n");
-    const total = cartTotal(items);
+    const pricing = cartPricing(items);
+    const itemLines = pricing.lines.map(x => `• ${productCode(x)} · ${x.name}${x.size ? ` (Talla: ${x.size})` : ""}${x.preventa ? " (Preventa)" : ""} (x${x.qty}) — ${money(x.lineTotal)}${x.promo ? ` [Promo ${promoLabel(x.promo)}]` : ""}${x.promoDiscount > 0 ? ` (Ahorro -${money(x.promoDiscount)})` : ""}`).join("\n");
 
     let msg = `📦 *NUEVO PEDIDO — Mi Tienda Express*\n\n`;
     msg += `👤 *Cliente:* ${name}\n`;
@@ -1429,7 +1511,8 @@
     if (payContext && payContext.location) msg += `📌 *Ubicación en mapa:* https://www.google.com/maps?q=${payContext.location.lat},${payContext.location.lng}\n`;
     msg += `\n💳 *Modalidad:* ${modalidad}\n`;
     msg += `\n🛍️ *Productos:*\n${itemLines}\n`;
-    msg += `\n💰 *Total:* ${money(total)}`;
+    if (pricing.promoDiscount > 0) msg += `\n🏷️ *Descuento promo:* -${money(pricing.promoDiscount)}`;
+    msg += `\n💰 *Total a pagar:* ${money(pricing.total)}`;
     if (mode === "prepaid" && proofFile) msg += `\n\n🧾 Adjunto mi comprobante de pago.`;
     if (mode === "cod") msg += `\n\n✅ Pago contra entrega al recibir.`;
 
@@ -1487,11 +1570,12 @@
   async function load() {
     CONTENT = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
     try {
-      const [sr, pr, tr, fr] = await Promise.all([
+      const [sr, pr, tr, fr, promoR] = await Promise.all([
         fetch("content/settings.json", { cache: "no-store" }),
         fetch("content/products.json", { cache: "no-store" }),
         fetch("content/testimonials.json", { cache: "no-store" }),
-        fetch("content/faq.json", { cache: "no-store" })
+        fetch("content/faq.json", { cache: "no-store" }),
+        fetch("content/promotions.json", { cache: "no-store" })
       ]);
       if (sr.ok) {
         const s = await sr.json();
@@ -1511,6 +1595,11 @@
         const f = await fr.json();
         const arr = Array.isArray(f) ? f : (f && f.faqs);
         if (Array.isArray(arr)) CONTENT.faqs = arr;
+      }
+      if (promoR.ok) {
+        const pm = await promoR.json();
+        const arr = Array.isArray(pm) ? pm : (pm && pm.promotions);
+        if (Array.isArray(arr)) CONTENT.promotions = arr;
       }
     } catch (e) {}
     applySettings();
@@ -1814,6 +1903,7 @@
         doc.text("Sin imagen", imgX + imgW/2, imgY + imgH/2, { align: "center" });
       }
 
+      const promo = getProductPromo(p);
       if (p.soldOut) {
         doc.setFillColor(90,90,90);
         doc.roundedRect(imgX, imgY, 18, 4.5, 1, 1, "F");
@@ -1824,6 +1914,13 @@
         doc.roundedRect(imgX, imgY, 18, 4.5, 1, 1, "F");
         doc.setTextColor(255,255,255); doc.setFontSize(5.2); doc.setFont("helvetica","bold");
         doc.text("PREVENTA", imgX + 9, imgY + 3.1, { align: "center" });
+      }
+      if (!p.soldOut && promo) {
+        const by = p.preventa ? imgY + 5.2 : imgY;
+        doc.setFillColor(46,125,50);
+        doc.roundedRect(imgX, by, 18, 4.5, 1, 1, "F");
+        doc.setTextColor(255,255,255); doc.setFontSize(5.2); doc.setFont("helvetica","bold");
+        doc.text(promoLabel(promo), imgX + 9, by + 3.1, { align: "center" });
       }
 
       const tx = imgX + imgW + 4;

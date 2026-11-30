@@ -116,3 +116,29 @@ collections:
             fields:
               - { label: "Pregunta", name: "question", widget: "string" }
               - { label: "Respuesta", name: "answer", widget: "text" }
+
+  # -----------------------------
+  # PROMOCIONES
+  # -----------------------------
+  - name: "promociones"
+    label: "🏷️ Promociones"
+    editor:
+      preview: false
+    files:
+      - name: "promociones"
+        label: "Crear / editar promociones"
+        file: "content/promotions.json"
+        fields:
+          - label: "Promociones"
+            name: "promotions"
+            widget: "list"
+            collapsed: true
+            add_to_top: true
+            summary: "{{fields.name}} ({{fields.type}})"
+            fields:
+              - { label: "Nombre", name: "name", widget: "string", hint: "Ej: 3x2 en bikinis" }
+              - { label: "Tipo", name: "type", widget: "select", options: ["3x2", "2x1"], default: "3x2", hint: "3x2: compras 3 y pagas 2. 2x1: compras 2 y pagas 1." }
+              - { label: "Activa", name: "active", widget: "boolean", default: true }
+              - { label: "Aplicar a", name: "scope", widget: "select", options: ["all", "category", "products"], default: "category", hint: "all: toda la tienda, category: categorías seleccionadas, products: productos seleccionados" }
+              - { label: "Categorías", name: "categories", widget: "select", multiple: true, required: false, options: ["Bikini", "Vestidos", "Salida de playa", "Accesorios"], hint: "Usa esto si elegiste scope=category" }
+              - { label: "Productos (nombres exactos)", name: "products", widget: "list", required: false, field: { label: "Nombre producto", name: "name", widget: "string" }, hint: "Usa esto si elegiste scope=products. Escribe el nombre exacto del producto." }
