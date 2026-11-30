@@ -345,8 +345,8 @@
     {
       "diasPreventa": 10,
       "oldPrice": 99,
-      "price": 79,
-      "preventa": false,
+      "price": 89,
+      "preventa": true,
       "name": "Bikini color azul marino de tres piezas",
       "featured": false,
       "sizes": [
